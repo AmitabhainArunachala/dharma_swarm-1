@@ -47,10 +47,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Regenerate projections
+      - name: Regenerate projections and tighten ratchet
         run: |
           set -euo pipefail
           python3 scripts/graph/repo_self_graph.py
+          # Wave 1: ratchets only tighten, and only through this bot lane.
+          python3 scripts/governance/check_graph_ratchet.py --tighten
 
       - name: Deliver as rolling bot PR when drifted
         env:
@@ -58,7 +60,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- reports/self_graph/; then
+          if git diff --quiet -- reports/self_graph/ scripts/governance/graph_ratchet_baseline.json; then
             echo "Self-graph projections are current on main; nothing to deliver."
             exit 0
           fi
@@ -66,7 +68,7 @@ jobs:
           BRANCH="chore/self-graph-refresh"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/self_graph/
+          git add reports/self_graph/ scripts/governance/graph_ratchet_baseline.json
           git commit -m "chore(self-graph): nightly projection refresh"
 
           git push --force origin "HEAD:refs/heads/${BRANCH}"

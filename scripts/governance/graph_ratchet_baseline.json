@@ -1,0 +1,6 @@
+{
+  "entangled_module_total": 89,
+  "largest_scc": 10,
+  "over_budget_modules": 33,
+  "test_skip_markers": 61
+}
