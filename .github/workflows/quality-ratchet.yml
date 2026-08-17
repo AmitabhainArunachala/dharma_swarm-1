@@ -42,6 +42,48 @@ permissions:
   contents: read
 
 jobs:
+  slop-ratchet:
+    name: Slop ratchet - Stop-the-Slop delta gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Grade probe signals against merge-base baseline
+        # The Stop-the-Slop probe (docs/stop-the-slop/probe/) routes 13
+        # code-health signals to real instruments (AST, Tarjan SCC, git);
+        # slop_ratchet.py turns them into a one-way delta gate. Wired here
+        # because the baseline rotted 12 regressions deep while the gate
+        # was a Makefile-only manual target (2026-08: Import cycles RED
+        # 17->18, Wildcard imports GREEN->RED/9, Broad catches 1942->2033).
+        # Anti-loosening: on PR/merge-group events the baseline as it
+        # existed at the merge-base governs, so a diff editing
+        # slop_index_baseline.json cannot raise its own ceiling.
+        run: |
+          set -euo pipefail
+          BASELINE="docs/governance/hygiene/slop_index_baseline.json"
+          if [ "${{ github.event_name }}" = "merge_group" ]; then
+            BASE_SHA="${{ github.event.merge_group.base_sha }}"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE_SHA=""
+          fi
+          if [ -n "$BASE_SHA" ] && git cat-file -e "${BASE_SHA}:${BASELINE}" 2>/dev/null; then
+            git show "${BASE_SHA}:${BASELINE}" > /tmp/slop_baseline_merge_base.json
+            python3 scripts/governance/slop_ratchet.py --baseline /tmp/slop_baseline_merge_base.json
+          else
+            python3 scripts/governance/slop_ratchet.py
+          fi
+
   quality-ratchet:
     name: Quality ratchet - repo-wide fitness function
     runs-on: ubuntu-latest
