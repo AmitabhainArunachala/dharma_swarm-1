@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-07T06:24:28+00:00",
+  "generated_at": "2026-08-17T00:13:33+00:00",
   "probe": "docs/stop-the-slop/probe (13 signals)",
   "scopes": {
     "dharma_swarm": {
@@ -14,38 +14,38 @@
         "Complexity inflation": {
           "grade": "AMBER",
           "confidence": "LOW",
-          "count": 253,
-          "measured": "~253 fns branch-count>20 (PROXY; worst ~111 tick)"
+          "count": 285,
+          "measured": "~285 fns branch-count>20 (PROXY; worst ~111 tick)"
         },
         "Import cycles": {
           "grade": "RED",
           "confidence": "HIGH",
-          "count": 17,
-          "measured": "1 load-time cyclic SCC(s); 17 total cyclic SCC(s); largest load-time = 2 modules"
+          "count": 18,
+          "measured": "1 load-time cyclic SCC(s); 18 total cyclic SCC(s); largest load-time = 2 modules"
         },
         "Wildcard imports": {
-          "grade": "GREEN",
+          "grade": "RED",
           "confidence": "HIGH",
-          "count": 0,
-          "measured": "0"
+          "count": 9,
+          "measured": "9"
         },
         "Silent swallows": {
           "grade": "RED",
           "confidence": "HIGH",
-          "count": 337,
-          "measured": "337 (except\u2026: pass)"
+          "count": 336,
+          "measured": "336 (except\u2026: pass)"
         },
         "Broad catches": {
           "grade": "AMBER",
           "confidence": "HIGH",
-          "count": 1942,
-          "measured": "1942 (except Exception/bare)"
+          "count": 2033,
+          "measured": "2033 (except Exception/bare)"
         },
         "Coupling": {
           "grade": "AMBER",
           "confidence": "MEDIUM",
-          "count": 200,
-          "measured": "max fan-in 200 (models); max fan-out 57 (swarm)"
+          "count": 221,
+          "measured": "max fan-in 221 (models); max fan-out 57 (swarm)"
         },
         "Dead code": {
           "grade": "\u2014",
@@ -56,20 +56,20 @@
         "Duplication": {
           "grade": "AMBER",
           "confidence": "MEDIUM",
-          "count": 112,
-          "measured": "75 clone clusters; 112 cloned fns (1.0% of 11,466)"
+          "count": 113,
+          "measured": "77 clone clusters; 113 cloned fns (0.9% of 12,689)"
         },
         "Churn/revert": {
           "grade": "GREEN",
           "confidence": "HIGH",
-          "count": 5,
-          "measured": "5/1095 commits are reverts (0.5%) in 90d"
+          "count": 0,
+          "measured": "0/5 commits are reverts (0.0%) in 90d"
         },
         "Phantom deps": {
           "grade": "AMBER",
           "confidence": "LOW",
-          "count": 23,
-          "measured": "23 unresolved imports (NOT phantom-confirmed \u2014 run --online)"
+          "count": 31,
+          "measured": "31 unresolved imports (NOT phantom-confirmed \u2014 run --online)"
         },
         "Change coupling": {
           "grade": "GREEN",
@@ -80,8 +80,8 @@
         "Narrative comments": {
           "grade": "AMBER",
           "confidence": "LOW",
-          "count": 85,
-          "measured": "~85 restate-the-code comments (0.8% of 10177)"
+          "count": 90,
+          "measured": "~90 restate-the-code comments (0.8% of 10969)"
         }
       }
     },
@@ -97,8 +97,8 @@
         "Complexity inflation": {
           "grade": "AMBER",
           "confidence": "LOW",
-          "count": 7,
-          "measured": "~7 fns branch-count>20 (PROXY; worst ~26 _agentic_stream)"
+          "count": 8,
+          "measured": "~8 fns branch-count>20 (PROXY; worst ~26 _agentic_stream)"
         },
         "Import cycles": {
           "grade": "AMBER",
@@ -115,14 +115,14 @@
         "Silent swallows": {
           "grade": "AMBER",
           "confidence": "HIGH",
-          "count": 7,
-          "measured": "7 (except\u2026: pass)"
+          "count": 8,
+          "measured": "8 (except\u2026: pass)"
         },
         "Broad catches": {
           "grade": "AMBER",
           "confidence": "HIGH",
-          "count": 111,
-          "measured": "111 (except Exception/bare)"
+          "count": 117,
+          "measured": "117 (except Exception/bare)"
         },
         "Coupling": {
           "grade": "AMBER",
@@ -140,13 +140,13 @@
           "grade": "GREEN",
           "confidence": "MEDIUM",
           "count": 0,
-          "measured": "0 clone clusters; 0 cloned fns (0.0% of 312)"
+          "measured": "0 clone clusters; 0 cloned fns (0.0% of 348)"
         },
         "Churn/revert": {
           "grade": "GREEN",
           "confidence": "HIGH",
-          "count": 5,
-          "measured": "5/1095 commits are reverts (0.5%) in 90d"
+          "count": 0,
+          "measured": "0/5 commits are reverts (0.0%) in 90d"
         },
         "Phantom deps": {
           "grade": "AMBER",
@@ -164,7 +164,7 @@
           "grade": "GREEN",
           "confidence": "LOW",
           "count": 2,
-          "measured": "~2 restate-the-code comments (1.6% of 125)"
+          "measured": "~2 restate-the-code comments (1.3% of 154)"
         }
       }
     },
@@ -172,16 +172,16 @@
       "composite": "MODERATE",
       "signals": {
         "God objects": {
-          "grade": "AMBER",
+          "grade": "RED",
           "confidence": "HIGH",
-          "count": 1,
-          "measured": "1 files \u22653000 ln (max 3,285)"
+          "count": 4,
+          "measured": "4 files \u22653000 ln (max 4,335)"
         },
         "Complexity inflation": {
           "grade": "AMBER",
           "confidence": "LOW",
-          "count": 84,
-          "measured": "~84 fns branch-count>20 (PROXY; worst ~139 _print_text)"
+          "count": 116,
+          "measured": "~116 fns branch-count>20 (PROXY; worst ~139 _print_text)"
         },
         "Import cycles": {
           "grade": "GREEN",
@@ -198,20 +198,20 @@
         "Silent swallows": {
           "grade": "AMBER",
           "confidence": "HIGH",
-          "count": 59,
-          "measured": "59 (except\u2026: pass)"
+          "count": 74,
+          "measured": "74 (except\u2026: pass)"
         },
         "Broad catches": {
           "grade": "AMBER",
           "confidence": "HIGH",
-          "count": 286,
-          "measured": "286 (except Exception/bare)"
+          "count": 307,
+          "measured": "307 (except Exception/bare)"
         },
         "Coupling": {
           "grade": "AMBER",
           "confidence": "MEDIUM",
-          "count": 9,
-          "measured": "max fan-in 9 (pr_merge_control); max fan-out 3 (run_pre_commit)"
+          "count": 11,
+          "measured": "max fan-in 11 (pr_merge_control); max fan-out 4 (codex_composer_semantic_inbox_drain)"
         },
         "Dead code": {
           "grade": "\u2014",
@@ -222,20 +222,20 @@
         "Duplication": {
           "grade": "AMBER",
           "confidence": "MEDIUM",
-          "count": 66,
-          "measured": "55 clone clusters; 66 cloned fns (2.4% of 2,780)"
+          "count": 73,
+          "measured": "60 clone clusters; 73 cloned fns (2.1% of 3,452)"
         },
         "Churn/revert": {
           "grade": "GREEN",
           "confidence": "HIGH",
-          "count": 5,
-          "measured": "5/1095 commits are reverts (0.5%) in 90d"
+          "count": 0,
+          "measured": "0/5 commits are reverts (0.0%) in 90d"
         },
         "Phantom deps": {
           "grade": "AMBER",
           "confidence": "LOW",
-          "count": 4,
-          "measured": "4 unresolved imports (NOT phantom-confirmed \u2014 run --online)"
+          "count": 6,
+          "measured": "6 unresolved imports (NOT phantom-confirmed \u2014 run --online)"
         },
         "Change coupling": {
           "grade": "GREEN",
@@ -246,11 +246,11 @@
         "Narrative comments": {
           "grade": "GREEN",
           "confidence": "LOW",
-          "count": 24,
-          "measured": "~24 restate-the-code comments (1.1% of 2192)"
+          "count": 25,
+          "measured": "~25 restate-the-code comments (0.8% of 3008)"
         }
       }
     }
   },
-  "digest": "a698e61e7d4b30120a25040d08dd48e2dff1c1adc8309ff91fbaab02bbd983c7"
+  "digest": "95c5cdf5e0d10224f11f91a6db001e14758a0f27befc0a58542f8bff3053f46b"
 }
