@@ -1,0 +1,84 @@
+{
+  "report_type": "pr_lifecycle",
+  "generated_at": "2026-09-14T12:10Z",
+  "audit_sha": "d2b2f40447cfd4e23e0a1d1618a9f19376c2ed84",
+  "repo": "AIKAGRYA/dharma_swarm",
+  "note_on_repo_identity": "docs/governance/REPOSITORY_IDENTITY.json names AIKAGRYA/dharma_swarm as canonical; the legacy AmitabhainArunachala/dharma_swarm name is a GitHub owner-rename redirect to the same repository (identical PR numbers observed under both names), not a separate fork.",
+  "summary": {
+    "total_open_before": 79,
+    "auto_closed": 0,
+    "total_open_after": 79,
+    "conflicting_prs": 20,
+    "green_and_ready_non_draft": 16,
+    "green_ci_draft_only": 3
+  },
+  "blocked_actions": {
+    "reason": "credential_permission_denied",
+    "detail": "The available GitHub credential (OAuth client Iv23livLUUnuxGER9fRc) returns HTTP 403 'Resource not accessible by integration' for both issue/PR comment creation (needs issues:write or pull_requests:write) and PR state changes (needs pull_requests:write). Confirmed via direct API probes: POST /repos/AIKAGRYA/dharma_swarm/issues/1063/comments and PATCH /repos/AIKAGRYA/dharma_swarm/pulls/1115 both returned 403 before any mutation occurred. No PR was closed and no comment was posted as a result.",
+    "would_have_commented_on": {
+      "pr": 1063,
+      "title": "feat(store-sync): project ValueEvents \u2014 second ontology\u2192runtime pass (spine B2)",
+      "reason": "most recently opened of the three open spine-workstream PRs (#1060 spine A1, #1061 spine A2, #1063 spine B2)",
+      "drafted_comment_summary": "adoption_pct 93.8% vs 95% target (unchanged from committed baseline, no push needed); no surfaces changed status; ceiling analysis showing adoption_pct cannot exceed 93.75% while legacy_no_identity_escape_hatch remains classified legacy at total_surfaces=16, regardless of the two adapter-ready surfaces (self_modification_loop #1060, mcp_tool_access #1061) closing."
+    },
+    "would_have_closed": "see auto_close_scan.eligible below \u2014 all 20 entries qualify (CONFLICTING and > 7 days old) but were left open pending an operator with pull_requests:write."
+  },
+  "auto_close_scan": {
+    "criteria": "mergeable=CONFLICTING AND age > 7 days",
+    "eligible": [
+      {"number": 1115, "title": "a2a: harden semantic responder restart boundary", "created_at": "2026-07-25T01:30:33Z", "age_days": 51.4},
+      {"number": 1206, "title": "fix(onboard): show the loop kill-switch in session status", "created_at": "2026-08-03T02:17:01Z", "age_days": 42.4},
+      {"number": 1213, "title": "governance: close helm-worldclass-terminal track (CLOSED_NOT_PROD)", "created_at": "2026-08-03T14:33:56Z", "age_days": 41.9},
+      {"number": 1212, "title": "governance(titanium): ratify write-free WP-0G design", "created_at": "2026-08-03T14:26:56Z", "age_days": 41.9},
+      {"number": 1315, "title": "docs(reports): operator debrief 2026-08-09 \u2014 day-in-the-life cold-start audit", "created_at": "2026-08-09T13:48:43Z", "age_days": 35.9},
+      {"number": 1333, "title": "feat(docops): make vision \u2014 DO NOT MERGE until citation validator lands (PR-B)", "created_at": "2026-08-13T14:08:29Z", "age_days": 31.9},
+      {"number": 1342, "title": "fix(runtime): make liveness and receipt custody truthful", "created_at": "2026-08-13T23:42:09Z", "age_days": 31.5},
+      {"number": 1398, "title": "resurrect(#1273): LG24/LG25 retry policy + timeout semantics", "created_at": "2026-08-18T15:06:43Z", "age_days": 26.9},
+      {"number": 1396, "title": "resurrect(#1274): LG12 invocation surfaces (invoke/ainvoke policy)", "created_at": "2026-08-18T14:59:09Z", "age_days": 26.9},
+      {"number": 1395, "title": "resurrect(#1271): LG30 runtime config injection (was titled 58.00 -> 62.00)", "created_at": "2026-08-18T14:58:03Z", "age_days": 26.9},
+      {"number": 1394, "title": "resurrect(#1276): LG10 channel semantics: reducers, concurrent-write conflict policy", "created_at": "2026-08-18T14:56:51Z", "age_days": 26.9},
+      {"number": 1419, "title": "foundry: live cycle + campaign muscles (oracle evaluator, real proposer) + doctrine hardening", "created_at": "2026-08-19T09:45:48Z", "age_days": 26.1},
+      {"number": 1432, "title": "feat(docops): make vision \u2014 rebased onto main, --check green (DRAFT registry)", "created_at": "2026-08-21T16:11:09Z", "age_days": 23.8},
+      {"number": 1440, "title": "feat(ops): deploy fenced SADHANA R2 mobile runtime", "created_at": "2026-08-25T15:26:20Z", "age_days": 19.9},
+      {"number": 1453, "title": "fix(runtime): make SADHANA standby retirement crash-safe", "created_at": "2026-08-27T03:35:11Z", "age_days": 18.4},
+      {"number": 1460, "title": "fix(runtime): make SADHANA release fail closed on runtime main", "created_at": "2026-08-27T13:21:16Z", "age_days": 18.0},
+      {"number": 1465, "title": "feat(ci): metabolic Python 3.13 primary (keep 3.11/3.12 gates)", "created_at": "2026-08-27T14:52:03Z", "age_days": 17.9},
+      {"number": 1463, "title": "feat(ci): agent-fast compiler + allowlisted YouTube scout", "created_at": "2026-08-27T14:16:08Z", "age_days": 17.9},
+      {"number": 1467, "title": "feat(control): establish governed patch authority foundation", "created_at": "2026-08-27T23:15:59Z", "age_days": 17.5},
+      {"number": 1472, "title": "feat(onboarding): gitnexus + sourcegraph status surfaces in make onboard", "created_at": "2026-08-28T05:58:35Z", "age_days": 17.3}
+    ],
+    "standard_close_comment": "Auto-closed merge conflict older than 7 days. Branch preserved, rebase and reopen if needed.",
+    "not_executed_reason": "blocked_actions.reason (credential lacks pull_requests:write)"
+  },
+  "duplicate_auto_grounding_scan": {
+    "duplicates_found": [],
+    "note": "Scanned all 79 open PR titles for repeated '#<number>' references (the pattern used by resurrect/auto-grounding PRs, e.g. 'resurrect(#1273)'). Each referenced source PR number (#1273, #1274, #1271, #1276) is targeted by exactly one open PR (#1398, #1396, #1395, #1394 respectively). No duplicates targeting the same PR number were found."
+  },
+  "green_and_ready": {
+    "criteria": "mergeable=MERGEABLE AND all statusCheckRollup checks SUCCESS/SKIPPED/NEUTRAL (via `gh pr checks`, exit 0 with zero failing/pending checks)",
+    "non_draft": [1067, 1184, 1318, 1357, 1384, 1422, 1426, 1474, 1475, 1480, 1483, 1484, 1485, 1503, 1515, 1517],
+    "draft_only": [1411, 1431, 1513]
+  },
+  "recommended_actions": [
+    {
+      "priority": 1,
+      "action": "Grant the automation credential (OAuth client Iv23livLUUnuxGER9fRc) 'Issues: write' and 'Pull requests: write' permissions on AIKAGRYA/dharma_swarm, or supply a credential that already has them, so future scheduled runs can post the spine-metric PR comment and execute the auto-close policy this run could only compute.",
+      "owner": "operator"
+    },
+    {
+      "priority": 2,
+      "action": "Manually post the drafted spine-adoption status comment on PR #1063 (see blocked_actions.would_have_commented_on) or re-run this job once credentials are fixed.",
+      "owner": "operator"
+    },
+    {
+      "priority": 3,
+      "action": "Manually close the 20 PRs in auto_close_scan.eligible with the standard comment, or re-run this job once credentials are fixed.",
+      "owner": "operator"
+    },
+    {
+      "priority": 4,
+      "action": "16 non-draft PRs are green-and-ready for merge review (see green_and_ready.non_draft); operator holds sole merge authority per governance.",
+      "owner": "operator"
+    }
+  ]
+}
