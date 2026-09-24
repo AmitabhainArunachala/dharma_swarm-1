@@ -1,0 +1,107 @@
+{
+  "report_type": "ops_lifecycle_report",
+  "run_timestamp": "2026-09-24T06:00Z",
+  "audit_sha": "d2b2f40447cfd4e23e0a1d1618a9f19376c2ed84",
+  "repo": "AIKAGRYA/dharma_swarm",
+  "onboarding": {
+    "result": "READY (exit 0)",
+    "conditions_passed": "7/7",
+    "repaired_this_run": {
+      "condition": "repository_identity",
+      "before": "config_error — local remote.origin.url pointed at legacy AmitabhainArunachala/dharma_swarm, past the 2026-08-15T15:00:00Z cutoff in docs/governance/REPOSITORY_IDENTITY.json",
+      "after": "pass — local remote.origin.url repointed to canonical https://github.com/AIKAGRYA/dharma_swarm.git",
+      "scope": "local git config only; no tracked files changed"
+    }
+  },
+  "mission_1_spine_adoption": {
+    "adoption_pct": 93.8,
+    "target_pct": 95.0,
+    "gap_pp": 1.2,
+    "joined_count": 13,
+    "adapter_ready_count": 2,
+    "legacy_count": 1,
+    "missing_count": 0,
+    "quarantine_count": 0,
+    "total_surfaces": 16,
+    "status_vs_previous_committed": "UNCHANGED (93.8% -> 93.8%); all 16 surface classifications byte-identical to committed reports/governance/spine_adoption_metric.json",
+    "json_committed": false,
+    "json_commit_reason": "adoption_pct unchanged from HEAD; per policy only commit on pct change (regeneration reverted after diffing; only audit_sha/tracked_file_count/evidence line numbers moved)",
+    "top_saturation_targets": [
+      {
+        "id": "self_modification_loop",
+        "status": "adapter-ready",
+        "files": ["dharma_swarm/diff_applier.py", "dharma_swarm/evolution.py", "dharma_swarm/self_improve.py"],
+        "missing_patterns": ["try_begin_idempotent_side_effect on apply path"],
+        "open_pr": 1060
+      },
+      {
+        "id": "mcp_tool_access",
+        "status": "adapter-ready",
+        "files": ["dharma_swarm/mcp_server.py", "dharma_swarm/dharma_context_mcp.py"],
+        "missing_patterns": ["ExecutionIdentity import", "RuntimeStateStore wiring", "record_side_effect receipts"],
+        "open_pr": 1061
+      },
+      {
+        "id": "legacy_no_identity_escape_hatch",
+        "status": "legacy",
+        "files": ["dharma_swarm/runtime_state.py", "tests/test_runtime_state_invariants.py"],
+        "note": "Intentional legacy surface, invariant-covered by test_sync_legacy_helpers_fail_closed_without_identity_unless_flagged; landing #1060 and #1061 alone cannot move adoption_pct past 93.8% because both are already counted as adopted in the numerator. Reaching 95% requires an operator decision on this 16th surface."
+      }
+    ],
+    "spine_comment_attempted": {
+      "target_pr": 1063,
+      "target_pr_title": "feat(store-sync): project ValueEvents — second ontology->runtime pass (spine B2)",
+      "target_pr_selection_basis": "most recently created open PR with 'spine' in title (gh pr list --search \"spine in:title\")",
+      "result": "FAILED — not posted",
+      "error": "gh api repos/AIKAGRYA/dharma_swarm/issues/1063/comments -> HTTP 403 'Resource not accessible by integration'",
+      "cause": "the run's GitHub token (GitHub App user-to-server token) lacks issues/pull-requests write permission in this session, despite repo-level permissions.push=true",
+      "note": "This exact governance report captures the content that would have been posted, per docs/AGENTS.md citation-or-silence rule: content is preserved here rather than fabricated as posted."
+    }
+  },
+  "mission_2_pr_lifecycle": {
+    "total_open_before": 65,
+    "total_open_after": 65,
+    "auto_closed_count": 0,
+    "auto_closed_prs": [],
+    "auto_close_attempted": false,
+    "auto_close_blocked_reason": "gh api repos/AIKAGRYA/dharma_swarm/pulls/1115 -X PATCH -f state=closed -> HTTP 403 'Resource not accessible by integration' (same token permission gap as the PR-comment attempt); verified once before halting further close attempts to avoid repeated failed external calls",
+    "conflicting_count": 12,
+    "conflicting_prs_older_than_7d": [
+      {"number": 1115, "title": "a2a: harden semantic responder restart boundary", "createdAt": "2026-07-25T01:30:33Z", "age_days": 61.2, "isDraft": true},
+      {"number": 1206, "title": "fix(onboard): show the loop kill-switch in session status", "createdAt": "2026-08-03T02:17:01Z", "age_days": 52.2, "isDraft": true},
+      {"number": 1315, "title": "docs(reports): operator debrief 2026-08-09 — day-in-the-life cold-start audit", "createdAt": "2026-08-09T13:48:43Z", "age_days": 45.7, "isDraft": true},
+      {"number": 1333, "title": "feat(docops): make vision — DO NOT MERGE until citation validator lands (PR-B)", "createdAt": "2026-08-13T14:08:29Z", "age_days": 41.7, "isDraft": true},
+      {"number": 1342, "title": "fix(runtime): make liveness and receipt custody truthful", "createdAt": "2026-08-13T23:42:09Z", "age_days": 41.3, "isDraft": true},
+      {"number": 1440, "title": "feat(ops): deploy fenced SADHANA R2 mobile runtime", "createdAt": "2026-08-25T15:26:20Z", "age_days": 29.6, "isDraft": true},
+      {"number": 1453, "title": "fix(runtime): make SADHANA standby retirement crash-safe", "createdAt": "2026-08-27T03:35:11Z", "age_days": 28.1, "isDraft": true},
+      {"number": 1463, "title": "feat(ci): agent-fast compiler + allowlisted YouTube scout", "createdAt": "2026-08-27T14:16:08Z", "age_days": 27.7, "isDraft": false},
+      {"number": 1460, "title": "fix(runtime): make SADHANA release fail closed on runtime main", "createdAt": "2026-08-27T13:21:16Z", "age_days": 27.7, "isDraft": true},
+      {"number": 1465, "title": "feat(ci): metabolic Python 3.13 primary (keep 3.11/3.12 gates)", "createdAt": "2026-08-27T14:52:03Z", "age_days": 27.6, "isDraft": true},
+      {"number": 1467, "title": "feat(control): establish governed patch authority foundation", "createdAt": "2026-08-27T23:15:59Z", "age_days": 27.3, "isDraft": false},
+      {"number": 1472, "title": "feat(onboarding): gitnexus + sourcegraph status surfaces in make onboard", "createdAt": "2026-08-28T05:58:35Z", "age_days": 27.0, "isDraft": false}
+    ],
+    "duplicate_autogrounding_prs": [],
+    "duplicate_autogrounding_note": "no open PR titles or head branches matched 'ground'/'auto-grounding' patterns; no open PR titles reference the same #<number> as another open PR title",
+    "green_and_ready_candidates": {
+      "definition": "mergeable=MERGEABLE and isDraft=false; CI statusCheckRollup could NOT be fetched (two retries of gh pr list --json ...,statusCheckRollup returned HTTP 504 Gateway Timeout from api.github.com/graphql), so this is a necessary-but-not-sufficient proxy for 'green', disclosed rather than silently upgraded to a 'green' claim",
+      "count": 30,
+      "sample_oldest_10": [
+        {"number": 1362, "title": "feat(graph): add repo self-graph projection organ (SVAYAM-CHAKRA Wave 0)", "createdAt": "2026-08-16T20:36:53Z"},
+        {"number": 1422, "title": "Advance shared Node CI lanes to Node 22", "createdAt": "2026-08-19T12:13:50Z"},
+        {"number": 1426, "title": "fix(governance): allowlist helm-context redaction fixtures in secret scan", "createdAt": "2026-08-20T02:23:53Z"}
+      ]
+    },
+    "recommended_actions": [
+      "Operator (or a token with pull_requests:write / issues:write scope) should run: gh api repos/AIKAGRYA/dharma_swarm/pulls/<n> -X PATCH -f state=closed for each of the 12 PRs in conflicting_prs_older_than_7d, then post the standard 'Auto-closed merge conflict older than 7 days. Branch preserved, rebase and reopen if needed.' comment on each — this run's token could not perform either action (HTTP 403 Resource not accessible by integration).",
+      "Post the Mission 1 spine-adoption update (content above) to PR #1063 once a token with issues:write is available; the exact comment body used this run is reproducible via: python3 tools/spine_adoption_metric.py --repo-root . --output reports/governance/spine_adoption_metric.json --print",
+      "PR #1333 ('DO NOT MERGE until citation validator lands') is both CONFLICTING and >7d old — confirm with its author whether it should be exempted from auto-close before running the close command, since the title signals an intentional draft hold rather than staleness.",
+      "Re-run this ops job once the GitHub App / token installation is granted 'Pull requests' and 'Issues' write permissions; every other step (onboarding repair, metric regeneration, PR-list analysis) completed successfully with only these two write calls blocked."
+    ]
+  },
+  "rules_observed": [
+    "No PR was merged or approved.",
+    "No source code under dharma_swarm/, api/, dashboard/, scripts/, tests/ was modified.",
+    "Only reports/governance/ files were written by this run.",
+    "Evidence-only; operator holds sole merge authority."
+  ]
+}
